@@ -49,13 +49,5 @@
   --font-size-lg: 17px;  --font-size-xl: 20px;
   --font-size-2xl: 24px; --font-size-3xl: 30px;
 }
-/* 强制隐藏Netlify右下角悬浮徽章 */
-div[data-netlify-badge],
-div[class*="netlify-badge"],
-div[aria-label*="Netlify"] {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
+
 
