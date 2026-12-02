@@ -46,6 +46,7 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body>
+        {children}
       </body>
     </html>
   );
