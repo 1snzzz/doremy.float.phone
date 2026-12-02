@@ -56,21 +56,20 @@ export default function RootLayout({
         {children}
         <script suppressHydrationWarning
 dangerouslySetInnerHTML={{__html:`
-const removeBadge = () => {
-  const roots = document.querySelectorAll('*');
-  roots.forEach(el => {
-    if (el.shadowRoot) {
-      const badge = el.shadowRoot.querySelector('[aria-label*="Netlify"], div[class*="netlify"]');
-      if (badge) badge.remove();
-    }
-  })
-};
-window.addEventListener('load', removeBadge);
-new MutationObserver(removeBadge).observe(document.body, {
-  childList: true,
-  subtree: true
-});
+(function(){
+  function killNetlifyBadge(){
+    document.querySelectorAll('*').forEach(el=>{
+      if(el.shadowRoot){
+        const badge = el.shadowRoot.querySelector('div[role="button"][aria-label*="Netlify"]');
+        if(badge) badge.remove();
+      }
+    })
+  }
+  killNetlifyBadge();
+  setInterval(killNetlifyBadge, 500);
+})();
 `}}/>
+
       </body>
     </html>
   );
