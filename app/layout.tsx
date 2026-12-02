@@ -54,6 +54,23 @@ export default function RootLayout({
         <ChatReasoningVisibilityController />
         <GlobalNoticeHost />
         {children}
+        <script suppressHydrationWarning
+dangerouslySetInnerHTML={{__html:`
+const removeBadge = () => {
+  const roots = document.querySelectorAll('*');
+  roots.forEach(el => {
+    if (el.shadowRoot) {
+      const badge = el.shadowRoot.querySelector('[aria-label*="Netlify"], div[class*="netlify"]');
+      if (badge) badge.remove();
+    }
+  })
+};
+window.addEventListener('load', removeBadge);
+new MutationObserver(removeBadge).observe(document.body, {
+  childList: true,
+  subtree: true
+});
+`}}/>
       </body>
     </html>
   );
