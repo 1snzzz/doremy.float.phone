@@ -46,30 +46,6 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body>
-        <PWAManifestInjector />
-        <PWARegistrar />
-        <DeviceCompatibilityBootstrap />
-        <CSSImportEnhancer />
-        <ChatPluginBootstrap />
-        <ChatReasoningVisibilityController />
-        <GlobalNoticeHost />
-        {children}
-        <script suppressHydrationWarning
-dangerouslySetInnerHTML={{__html:`
-(function(){
-  function killNetlifyBadge(){
-    document.querySelectorAll('*').forEach(el=>{
-      if(el.shadowRoot){
-        const badge = el.shadowRoot.querySelector('div[role="button"][aria-label*="Netlify"]');
-        if(badge) badge.remove();
-      }
-    })
-  }
-  killNetlifyBadge();
-  setInterval(killNetlifyBadge, 500);
-})();
-`}}/>
-
       </body>
     </html>
   );
